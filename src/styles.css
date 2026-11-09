@@ -136,14 +136,6 @@ fieldset {
   line-height: 1.6;
   color: #7b877a;
 }
-.status-dot {
-  width: 6px;
-  height: 6px;
-  background: #5f8c67;
-  display: inline-block;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 .button {
   display: inline-flex;
   align-items: center;
@@ -208,9 +200,6 @@ fieldset {
   font-weight: 700;
   color: #2c503f;
   line-height: 1;
-}
-.logo-dot {
-  color: #779d6e;
 }
 .spin {
   animation: spin 1s linear infinite;
@@ -1543,12 +1532,6 @@ body:has(dialog[open]) {
   align-items: center;
   gap: 5px;
 }
-.trip-subtitle > i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #bac3ad;
-}
 .trip-header-actions {
   display: flex;
   gap: 9px;
@@ -1651,10 +1634,6 @@ body:has(dialog[open]) {
   font-size: 8px;
   color: #8da079;
   margin-top: 18px;
-}
-.banner-tag > .status-dot {
-  width: 4px;
-  height: 4px;
 }
 .trip-banner > .paris-scene {
   height: 240px;
@@ -1894,10 +1873,6 @@ body:has(dialog[open]) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.expense-date-divider {
-  margin: 0 6px;
-  color: #b7c0ac;
 }
 .expense-row-amount {
   flex-shrink: 0;
@@ -2503,11 +2478,6 @@ body:has(dialog[open]) {
 .member-status.joined {
   color: #9aad87;
   background: #f0f5e8;
-}
-.member-status .status-dot {
-  width: 4px;
-  height: 4px;
-  background: #a3b98d;
 }
 .person-card h3 {
   font-size: 17px;
@@ -3484,9 +3454,6 @@ body:has(dialog[open]) {
   }
   .trip-subtitle > span:last-child {
     width: 100%;
-  }
-  .trip-subtitle > i {
-    display: none;
   }
   .trip-header-actions {
     gap: 0;

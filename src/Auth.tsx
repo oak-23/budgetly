@@ -53,7 +53,7 @@ export default function Auth({
     <div className="welcome-page">
       <header className="welcome-header">
         <Logo />
-        <span>GOOD COMPANY. CLEAR BALANCES.</span>
+        <span>GOOD COMPANY, CLEAR BALANCES</span>
         <a href="#account">
           Let’s get away <ArrowRight size={16} />
         </a>
@@ -61,13 +61,12 @@ export default function Auth({
       <main className="welcome-main">
         <section className="welcome-story">
           <span className="eyebrow">
-            <span className="status-dot" /> A LITTLE LESS MATH. A LOT MORE
-            MEMORIES.
+            A LITTLE LESS MATH, A LOT MORE MEMORIES
           </span>
           <h1>
-            Good trips.
+            Good trips
             <br />
-            <span>Shared fairly.</span>
+            <span>Shared fairly</span>
           </h1>
           <p className="welcome-intro">
             From the first café to the last taxi. Keep your group’s expenses in
@@ -84,7 +83,7 @@ export default function Auth({
                 <Check size={19} />
               </span>
               <div>
-                <strong>More together. Less “who owes who?”</strong>
+                <strong>More together, less “who owes who?”</strong>
                 <span>Every share, beautifully sorted.</span>
               </div>
             </div>
@@ -93,25 +92,25 @@ export default function Auth({
             <div>
               <SlidersHorizontal size={19} />
               <span>
-                Your food.
+                Your food
                 <br />
-                <strong>Your exact share.</strong>
+                <strong>Your exact share</strong>
               </span>
             </div>
             <div>
               <Wallet size={19} />
               <span>
-                One bill.
+                One bill
                 <br />
-                <strong>Multiple payers.</strong>
+                <strong>Multiple payers</strong>
               </span>
             </div>
             <div>
               <Users size={19} />
               <span>
-                Everyone in.
+                Everyone in
                 <br />
-                <strong>Nothing awkward.</strong>
+                <strong>Nothing awkward</strong>
               </span>
             </div>
           </div>
@@ -120,10 +119,10 @@ export default function Auth({
           <span className="eyebrow">YOUR NEXT ADVENTURE</span>
           <h2>
             {invitation
-              ? `You’re invited to ${invitation}.`
+              ? `You’re invited to ${invitation}`
               : mode === "register"
-                ? "Make room for the good stuff."
-                : "Welcome back, explorer."}
+                ? "Make room for the good stuff"
+                : "Welcome back, explorer"}
           </h2>
           <p>
             {invitation
@@ -250,8 +249,8 @@ export default function Auth({
         </section>
       </main>
       <footer className="welcome-footer">
-        <span>Made for trips worth remembering.</span>
-        <span>Yours to share. Yours to keep private.</span>
+        <span>Made for trips worth remembering</span>
+        <span>Yours to share, yours to keep private</span>
       </footer>
     </div>
   );

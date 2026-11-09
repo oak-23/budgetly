@@ -1,6 +1,6 @@
 # Budgetly
 
-Mobile-first shared trip expenses, with an original Paris-inspired interface, a text-only Budgetly wordmark, and unbulleted getaway navigation. React, TypeScript, Cloudflare Workers, D1 (SQLite), and a Redis REST cache. No external fonts, analytics, advertising, or payment processor.
+Mobile-first shared trip expenses, with an original Paris-inspired interface, text-only Budgetly branding, headings without full stops, and no decorative bullet markers. React, TypeScript, Cloudflare Workers, D1 (SQLite), and a Redis REST cache. No external fonts, analytics, advertising, or payment processor.
 
 ## Run locally
 

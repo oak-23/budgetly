@@ -10,7 +10,6 @@ import {
   ChevronRight,
   CircleCheck,
   Copy,
-  Ellipsis,
   Link2,
   MapPin,
   Pencil,
@@ -135,7 +134,7 @@ export default function TripView({
               aria-label="Edit trip details"
               onClick={() => setModal("edit-trip")}
             >
-              <Ellipsis size={22} />
+              <Pencil size={19} />
             </button>
           </div>
           <div className="trip-subtitle">
@@ -143,7 +142,6 @@ export default function TripView({
               <MapPin size={14} />
               {trip.destination}
             </span>
-            <i />
             <span>
               <CalendarDays size={14} />
               {dateRange(trip.startDate, trip.endDate)}
@@ -205,8 +203,8 @@ export default function TripView({
               <span className="eyebrow">THE ART OF GOING TOGETHER</span>
               <h2>
                 {trip.destination.toLowerCase().includes("paris")
-                  ? "Paris looks good on us."
-                  : "Good company. Great adventures."}
+                  ? "Paris looks good on us"
+                  : "Good company, great adventures"}
               </h2>
               <p>
                 Here for the memories.
@@ -214,7 +212,6 @@ export default function TripView({
                 We’ll keep the little things balanced.
               </p>
               <span className="banner-tag">
-                <span className="status-dot" />
                 All your shared moments, in one place
               </span>
             </div>
@@ -260,7 +257,7 @@ export default function TripView({
               </strong>
               <span className="stat-footnote">
                 {own.balanceCents === 0
-                  ? "All square. All good."
+                  ? "All square, all good"
                   : "Payments already included"}
                 <ArrowRight size={15} />
               </span>
@@ -286,7 +283,7 @@ export default function TripView({
               >
                 {trip.budgetCents
                   ? money(Math.abs(trip.budgetCents - total))
-                  : "Your pace."}
+                  : "Your pace"}
               </strong>
               {trip.budgetCents ? (
                 <span className="budget-progress">
@@ -331,7 +328,7 @@ export default function TripView({
                   <span className="empty-icon">
                     <ReceiptText size={27} />
                   </span>
-                  <h3>The first café is on someone.</h3>
+                  <h3>The first café is on someone</h3>
                   <p>
                     When it happens, add it here.
                     <br />
@@ -402,7 +399,7 @@ export default function TripView({
               <section className="together-card">
                 <div>
                   <span className="eyebrow">THE BEST PART OF THE TRIP</span>
-                  <h3>Your kind of people.</h3>
+                  <h3>Your kind of people</h3>
                 </div>
                 <div className="together-people">
                   {members.slice(0, 4).map((member, index) => (
@@ -487,8 +484,8 @@ export default function TripView({
               <ReceiptText size={30} />
               <h3>
                 {expenses.length
-                  ? "No matching moments."
-                  : "A blank page. A good beginning."}
+                  ? "No matching moments"
+                  : "A blank page, a good beginning"}
               </h3>
               <p>
                 {expenses.length
@@ -528,8 +525,8 @@ export default function TripView({
               <span className="eyebrow">YOUR SIDE OF THE STORY</span>
               <h2>
                 {own.balanceCents === 0
-                  ? "All square. Breathe easy."
-                  : `${own.balanceCents > 0 ? "You’re owed" : "You owe"} ${money(Math.abs(own.balanceCents))}.`}
+                  ? "All square, breathe easy"
+                  : `${own.balanceCents > 0 ? "You’re owed" : "You owe"} ${money(Math.abs(own.balanceCents))}`}
               </h2>
               <p>
                 Everything you’ve paid, minus your share. Recorded repayments
@@ -606,7 +603,7 @@ export default function TripView({
                         </small>
                       </strong>
                       <span className="mobile-balance-detail">
-                        Paid {money(balance.paidCents)} · Share{" "}
+                        Paid {money(balance.paidCents)}, share{" "}
                         {money(balance.owedCents)}
                       </span>
                     </div>
@@ -655,7 +652,7 @@ export default function TripView({
                   <span>
                     <Check size={25} />
                   </span>
-                  <h3>Nothing between you.</h3>
+                  <h3>Nothing between you</h3>
                   <p>
                     No outstanding balances.
                     <br />
@@ -702,7 +699,7 @@ export default function TripView({
                       </strong>
                       <p>
                         {dateLabel(settlement.date)}
-                        {settlement.notes ? ` · ${settlement.notes}` : ""}
+                        {settlement.notes ? ` — ${settlement.notes}` : ""}
                       </p>
                     </div>
                     <strong>{money(settlement.amountCents)}</strong>
@@ -729,7 +726,7 @@ export default function TripView({
           <div className="section-heading">
             <div>
               <span className="eyebrow">GOOD COMPANY, CLEAR BALANCES</span>
-              <h2>The people who make the trip.</h2>
+              <h2>The people who make the trip</h2>
               <p>Add someone now; they can claim their place when they join.</p>
             </div>
             <button
@@ -754,14 +751,7 @@ export default function TripView({
                         member.userId ? "member-status joined" : "member-status"
                       }
                     >
-                      {member.userId ? (
-                        <>
-                          <span className="status-dot" />
-                          Joined
-                        </>
-                      ) : (
-                        "Tracked member"
-                      )}
+                      {member.userId ? "Joined" : "Tracked member"}
                     </span>
                   </div>
                   <h3>
@@ -805,7 +795,7 @@ export default function TripView({
               <span>
                 <UserPlus size={25} />
               </span>
-              <strong>Room for one more.</strong>
+              <strong>Room for one more</strong>
               <p>Add a friend to your trip.</p>
             </button>
           </div>
@@ -814,7 +804,7 @@ export default function TripView({
               <Link2 size={22} />
             </span>
             <div>
-              <h3>Good things are better shared.</h3>
+              <h3>Good things are better shared</h3>
               <p>
                 Send a private link so your friends can see and add expenses.
               </p>
@@ -831,7 +821,7 @@ export default function TripView({
       )}
       {!["overview", "expenses", "balances", "people"].includes(tab) && (
         <div className="empty-state">
-          <h2>This page took a detour.</h2>
+          <h2>This page took a detour</h2>
           <Link className="button primary" to={`/trips/${trip.id}`}>
             Back to the trip
           </Link>
@@ -880,7 +870,7 @@ export default function TripView({
       {selectedExpense && (
         <Modal
           title={selectedExpense.title}
-          subtitle={`${dateLabel(selectedExpense.date, { day: "numeric", month: "long", year: "numeric" })} · ${categories.find((category) => category.id === selectedExpense.category)!.label}`}
+          subtitle={`${dateLabel(selectedExpense.date, { day: "numeric", month: "long", year: "numeric" })} / ${categories.find((category) => category.id === selectedExpense.category)!.label}`}
           onClose={() => setSelectedExpense(null)}
         >
           <div className="expense-detail-total">
@@ -1009,7 +999,7 @@ function ExpenseList({
                 {expense.payments.length > 1
                   ? ` + ${expense.payments.length - 1}`
                   : ""}{" "}
-                paid<span className="expense-date-divider">·</span>
+                paid on{" "}
                 {dateLabel(expense.date)}
               </span>
             </span>
@@ -1071,7 +1061,7 @@ function MemberForm({
   }
   return (
     <Modal
-      title="One more good person."
+      title="One more good person"
       subtitle="Track their share now. They can join the app later."
       onClose={onClose}
     >
@@ -1163,7 +1153,7 @@ function ShareModal({
   }
   return (
     <Modal
-      title="Better with your people."
+      title="Better with your people"
       subtitle={`Invite friends to ${tripName}.`}
       onClose={onClose}
     >

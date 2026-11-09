@@ -83,7 +83,7 @@ export function TripForm({
   }
   return (
     <Modal
-      title={trip ? "The trip details" : "Somewhere good awaits."}
+      title={trip ? "The trip details" : "Somewhere good awaits"}
       subtitle={
         trip
           ? "Keep everyone on the same page."
@@ -336,7 +336,7 @@ export function ExpenseForm({
   }
   return (
     <Modal
-      title={expense ? "Edit expense" : "Add a little to the story."}
+      title={expense ? "Edit expense" : "Add a little to the story"}
       subtitle="Who paid, who shared. We’ll take care of the rest."
       onClose={onClose}
       wide
@@ -684,7 +684,7 @@ export function SettlementForm({
   }
   return (
     <Modal
-      title="A little more settled."
+      title="A little more settled"
       subtitle="Record a payment that’s already happened."
       onClose={onClose}
     >

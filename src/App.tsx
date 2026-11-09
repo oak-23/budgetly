@@ -229,9 +229,9 @@ export default function App() {
           <div className="sidebar-note">
             <Heart size={19} strokeWidth={1.5} />
             <p>
-              Less keeping tabs.
+              Less keeping tabs
               <br />
-              <strong>More making memories.</strong>
+              <strong>More making memories</strong>
             </p>
           </div>
           <button
@@ -253,7 +253,7 @@ export default function App() {
             <Logo />
           </Link>
           <span className="topbar-tagline">
-            A little less settling up. A lot more getting away.
+            A little less settling up, a lot more getting away
           </span>
           <div className="topbar-right">
             <span className="privacy-pill">
@@ -305,7 +305,7 @@ export default function App() {
             ) : error ? (
               <div className="empty-state">
                 <MapPin size={34} />
-                <h2>We couldn’t open this trip.</h2>
+                <h2>We couldn’t open this trip</h2>
                 <p>
                   Check the link or ask someone in the group for an invitation.
                 </p>
@@ -326,8 +326,8 @@ export default function App() {
                   <span className="eyebrow">YOUR TRAVEL JOURNAL</span>
                   <h1>
                     {trips.length
-                      ? `Somewhere good, ${session.user.name.split(" ")[0]}.`
-                      : "Your people. Your next adventure."}
+                      ? `Somewhere good, ${session.user.name.split(" ")[0]}`
+                      : "Your people, your next adventure"}
                   </h1>
                   <p>
                     {trips.length
@@ -348,7 +348,7 @@ export default function App() {
                   Your trips{" "}
                   <span className="inline-count">{trips.length}</span>
                 </h2>
-                <span>Small plans. Great stories.</span>
+                <span>Small plans, great stories</span>
               </div>
               {loadingTrips ? (
                 <div className="loading-state">
@@ -434,7 +434,7 @@ export default function App() {
                       THE WORLD IS BETTER TOGETHER
                     </span>
                     <h2>
-                      Start with “let’s go.”
+                      Start with “let’s go”
                       <br />
                       We’ll handle “who owes?”
                     </h2>
@@ -458,7 +458,7 @@ export default function App() {
                   <ShieldCheck size={19} />
                 </span>
                 <p>
-                  <strong>A fair share for every adventure.</strong>
+                  <strong>A fair share for every adventure</strong>
                   <span>
                     Different orders, shared taxis, someone picking up the bill.
                     There’s a place for all of it.
@@ -469,9 +469,9 @@ export default function App() {
           )}
         </main>
         <footer className="app-footer">
-          <span>Good trips. Shared fairly.</span>
+          <span>Good trips, shared fairly</span>
           <span>
-            Made for your people.
+            Made for your people
             <Heart size={11} />
           </span>
         </footer>
@@ -592,7 +592,7 @@ function SettingsDialog({
   }
   return (
     <Modal
-      title="Your little corner."
+      title="Your little corner"
       subtitle="Account & privacy"
       onClose={onClose}
     >
@@ -686,10 +686,10 @@ function InviteJoin({
       <span className="eyebrow">BETTER WITH YOU IN IT</span>
       <h1>
         {preview
-          ? `Let’s go to ${preview.destination}.`
+          ? `Let’s go to ${preview.destination}`
           : error
-            ? "This invitation isn’t available."
-            : "Opening your invitation…"}
+            ? "This invitation isn’t available"
+            : "Opening your invitation"}
       </h1>
       {preview && (
         <>

@@ -3,9 +3,9 @@ import {
   BedDouble,
   Bus,
   Camera,
-  CircleEllipsis,
   LoaderCircle,
   ShoppingBag,
+  Tag,
   Utensils,
   X,
 } from "lucide-react";
@@ -21,15 +21,11 @@ export const categories: {
   { id: "transport", label: "Transport", icon: Bus },
   { id: "activities", label: "Experiences", icon: Camera },
   { id: "shopping", label: "Shopping", icon: ShoppingBag },
-  { id: "other", label: "Other", icon: CircleEllipsis },
+  { id: "other", label: "Other", icon: Tag },
 ];
 
 export function Logo() {
-  return (
-    <span className="logo">
-      budgetly<span className="logo-dot">.</span>
-    </span>
-  );
+  return <span className="logo">budgetly</span>;
 }
 
 export function Spinner() {
