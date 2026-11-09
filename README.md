@@ -103,7 +103,9 @@ See Cloudflare's [build settings](https://developers.cloudflare.com/workers/ci-c
 
 ## Sign-in and device consent
 
-Email/password accounts need no external email provider. Passwords are salted and hashed with PBKDF2-SHA256, 600,000 iterations, and a random 128-bit salt. Tokens are cryptographically random; only token hashes are stored in D1. Sign-in is rate-limited by account and IP.
+Email/password accounts need no external email provider. Passwords are salted and hashed with PBKDF2-SHA256, 100,000 iterations, and a random 128-bit salt. This respects [Cloudflare's hosted PBKDF2 limit](https://github.com/cloudflare/workerd/issues/1346); local workerd does not impose the same default cap. Tokens are cryptographically random; only token hashes are stored in D1. Sign-in is rate-limited by account and IP.
+
+The hosted-runtime work factor is below [OWASP's recommended PBKDF2 cost](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2). This is a platform compatibility tradeoff, not equivalent password-cracking resistance. Strong, unique passwords remain important.
 
 **Remember this device is unchecked by default.** Checking it explicitly permits an HttpOnly, SameSite=Lax login cookie for up to 365 days, with a matching server session. HTTPS adds `Secure`. Browsers may shorten cookie lifetimes; no website can promise literally permanent cookies.
 
@@ -118,7 +120,7 @@ npm test
 npm run preview -- --port 5191
 ```
 
-`npm test` type-checks and builds the production bundle, then runs the cent-based ledger tests and API regressions in an isolated real Workers runtime with its own D1 database. Tests do not touch local or remote trip data, and do not need Redis credentials. API coverage includes consent rotation, HTTPS cookie attributes, membership isolation, guest claiming, currency preservation, partial repayments, and conflicting expense edits.
+`npm test` type-checks and builds the production bundle, then runs the cent-based ledger tests and API regressions in an isolated real Workers runtime with its own D1 database. The API harness enforces Cloudflare's production PBKDF2 cap before calling the real cryptographic implementation, so local workerd cannot hide an unsupported work factor. Tests do not touch local or remote trip data, and do not need Redis credentials. API coverage includes registration and password verification under that limit, consent rotation, HTTPS cookie attributes, membership isolation, guest claiming, currency preservation, partial repayments, and conflicting expense edits.
 
 The source is organized by surface, not by speculative infrastructure layers:
 

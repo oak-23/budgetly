@@ -19,7 +19,7 @@ const encoder = new TextEncoder();
 const COOKIE = "budgetly_session";
 const DAY = 24 * 60 * 60;
 const YEAR = 365 * DAY;
-const PASSWORD_ITERATIONS = 600_000;
+const PASSWORD_ITERATIONS = 100_000;
 
 export function randomToken(): string {
   return base64(crypto.getRandomValues(new Uint8Array(32)));

@@ -10,8 +10,32 @@ let runtime: Miniflare;
 
 before(async () => {
   runtime = new Miniflare(convertV4MiniflareOptions({
-    modules: true,
-    scriptPath: new URL("../dist/worker/index.js", import.meta.url).pathname,
+    // Local workerd has no PBKDF2 cap; model Cloudflare's production limit.
+    modules: [
+      {
+        type: "ESModule",
+        path: "production-runtime.mjs",
+        contents: `
+          import app from "./app.mjs";
+          const deriveBits = crypto.subtle.deriveBits.bind(crypto.subtle);
+          crypto.subtle.deriveBits = (algorithm, key, length) => {
+            if (algorithm.name === "PBKDF2" && algorithm.iterations > 100_000) {
+              return Promise.reject(new DOMException(
+                "PBKDF2 iteration counts above 100000 are not supported.",
+                "NotSupportedError",
+              ));
+            }
+            return deriveBits(algorithm, key, length);
+          };
+          export default app;
+        `,
+      },
+      {
+        type: "ESModule",
+        path: "app.mjs",
+        contents: await readFile(new URL("../dist/worker/index.js", import.meta.url), "utf8"),
+      },
+    ],
     compatibilityDate: "2026-11-09",
     d1Databases: { DB: "budgetly-api-tests" },
   }));
