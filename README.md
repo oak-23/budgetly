@@ -62,11 +62,13 @@ In your Worker, open **Settings → Build** and use:
 | --- | --- |
 | Root directory | Repository root |
 | Build command | Leave blank |
-| Deploy command | `npm run deploy` |
+| Deploy command | `npx wrangler deploy` |
 
-These dashboard settings are separate from the repository: updating or pushing `package.json` does not change them automatically. Save the settings and retry the deployment after pushing the updated files. The deploy script runs the TypeScript/Vite build, then uploads `dist/worker/wrangler.json`, which includes the compiled Worker and the React asset directory.
+The checked-in `wrangler.jsonc` declares `assets.directory` as `./dist/client` and a custom build command of `npm run build`. On a fresh CI checkout, direct Wrangler deployment builds the app before validating and uploading the React asset directory. No separate dashboard build command or committed `dist/` files are required.
 
-Running only `npx wrangler deploy` on a fresh checkout skips Vite's build. The source `wrangler.jsonc` deliberately leaves `assets.directory` to the Vite plugin, so deploying it before building produces the missing-`directory` error. Do not add a second asset directory or commit generated `dist/` files to work around this.
+`npm run deploy` uses the same configuration explicitly, so local deployments cannot accidentally skip the build because of a cached Vite deployment redirect. During the Vite phase, the plugin may note that it ignores Wrangler's `build` setting: the outer Wrangler process has already invoked that command, and Vite controls its own compilation.
+
+Push the updated configuration and scripts before retrying Cloudflare's build. The deployment log should show `[custom build] Running: npm run build` before the asset upload.
 
 For a local packaging check that does not publish or change the production database:
 
