@@ -31,7 +31,7 @@ Redis stores trip snapshots for five minutes, keyed by a D1-backed generation. D
    npx wrangler d1 create budgetly
    ```
 
-2. Replace the local placeholder `database_id` in `wrangler.jsonc` with the ID Cloudflare returns. Keep the binding named `DB`. If Wrangler offers to add another binding, retain only this one binding.
+2. Set `database_id` in `wrangler.jsonc` to the ID Cloudflare returns, or keep your existing production database ID if it is already configured. Keep the binding named `DB`. If Wrangler offers to add another binding, retain only this one binding.
 
 3. Apply the schema to production:
 
@@ -52,7 +52,40 @@ Redis stores trip snapshots for five minutes, keyed by a D1-backed generation. D
    npm run deploy
    ```
 
-Use the HTTPS `workers.dev` address returned by Wrangler, or connect your custom domain. The app and API must share an origin. No remote deployment is performed by local development or tests. Real deployment requires your Cloudflare account and production database/secrets; the checked-in placeholder is deliberately not a provisioned production database.
+Use the HTTPS `workers.dev` address returned by Wrangler, or connect your custom domain. The app and API must share an origin. No remote deployment is performed by local development or tests. Production requires your Cloudflare account, configured D1 database, and Redis runtime secrets.
+
+### Git-connected Cloudflare Workers Builds
+
+In your Worker, open **Settings → Build** and use:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | Repository root |
+| Build command | Leave blank |
+| Deploy command | `npm run deploy` |
+
+These dashboard settings are separate from the repository: updating or pushing `package.json` does not change them automatically. Save the settings and retry the deployment after pushing the updated files. The deploy script runs the TypeScript/Vite build, then uploads `dist/worker/wrangler.json`, which includes the compiled Worker and the React asset directory.
+
+Running only `npx wrangler deploy` on a fresh checkout skips Vite's build. The source `wrangler.jsonc` deliberately leaves `assets.directory` to the Vite plugin, so deploying it before building produces the missing-`directory` error. Do not add a second asset directory or commit generated `dist/` files to work around this.
+
+For a local packaging check that does not publish or change the production database:
+
+```sh
+npm run deploy -- --dry-run
+```
+
+### Connect a custom domain
+
+After deployment, open **Settings → Domains & Routes → Add → Custom Domain** on the same Worker. The domain must be in an active Cloudflare zone you own. Cloudflare configures DNS and HTTPS for the hostname. If your main domain already hosts another website, use a separate subdomain such as `travel.yourdomain.com` rather than taking over that website's hostname.
+
+No frontend API URL change is needed: requests use `/api`, and new invite links use the current hostname. Keep the same Worker and D1 binding so existing trips and accounts remain available.
+
+- Users must sign in once on the new hostname; browser cookies do not transfer between domains.
+- Previously shared invite links retain the old hostname. Share new links from the custom domain, or keep the old hostname available during the transition.
+- Pick one primary hostname. If you want both the root domain and `www`, redirect one to the other; a Custom Domain matches only its exact hostname.
+- Keep `/api/*` on the same HTTPS hostname as the app. This preserves the app's origin checks and secure login cookies.
+
+See Cloudflare's [build settings](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) and [Custom Domains guide](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
 ## How expenses work
 
