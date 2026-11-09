@@ -1,0 +1,4 @@
+# Optional for local development. Required to enable the Redis cache.
+# Create a Redis database at https://console.upstash.com/redis.
+UPSTASH_REDIS_REST_URL=""
+UPSTASH_REDIS_REST_TOKEN=""
