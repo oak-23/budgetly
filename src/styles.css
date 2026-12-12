@@ -20,6 +20,7 @@
 }
 body {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 button,
 input,
@@ -182,6 +183,8 @@ fieldset {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
   width: 36px;
   height: 36px;
   min-width: 36px;
@@ -340,6 +343,8 @@ input[type="checkbox"] {
 }
 select {
   appearance: auto;
+  padding-right: 32px;
+  text-overflow: ellipsis;
 }
 .form-row {
   display: grid;
@@ -390,10 +395,10 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 .modal-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
   margin-bottom: 25px;
 }
 .modal-heading h2 {
@@ -402,12 +407,9 @@ body:has(dialog[open]) {
   line-height: 1.25;
 }
 .modal-heading p {
+  grid-column: 1 / -1;
   color: #8a9284;
   font-size: 12px;
-  margin-top: 8px;
-}
-.modal-heading .icon-button {
-  margin: -7px -10px 0 0;
 }
 .modal-actions {
   display: flex;
@@ -454,12 +456,13 @@ body:has(dialog[open]) {
   position: relative;
 }
 .password-field > input {
-  padding-right: 44px;
+  padding-right: 54px;
 }
 .password-field .icon-button {
   position: absolute;
-  right: 5px;
-  top: 5px;
+  right: 1px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 .segmented {
   display: flex;
@@ -610,6 +613,7 @@ body:has(dialog[open]) {
   font-size: 10px;
   margin-left: 6px;
   color: #9aa18e;
+  white-space: nowrap;
 }
 .allocation-row > strong {
   font-size: 12px;
@@ -3460,11 +3464,19 @@ body:has(dialog[open]) {
     padding-top: 3px;
   }
   .trip-header-actions > .secondary {
-    padding: 8px 10px;
     font-size: 0;
-    min-width: 37px;
-    min-height: 37px;
     border-radius: 10px;
+  }
+  .trip-header-actions > .secondary,
+  .full-expenses .panel-heading > .button,
+  .section-heading .button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    gap: 0;
   }
   .trip-header-actions > .secondary > svg {
     width: 17px;
@@ -3707,9 +3719,6 @@ body:has(dialog[open]) {
   }
   .full-expenses .panel-heading > .button {
     font-size: 0;
-    padding: 9px;
-    min-width: 36px;
-    min-height: 36px;
   }
   .expense-filters {
     padding: 0 19px 19px;
@@ -3872,8 +3881,8 @@ body:has(dialog[open]) {
     font-size: 11px;
   }
   .repayment-row .icon-button {
-    min-width: 24px;
-    width: 24px;
+    min-width: 44px;
+    width: 44px;
   }
   .repayment-icon {
     width: 29px;
@@ -3905,10 +3914,6 @@ body:has(dialog[open]) {
   }
   .section-heading .button {
     font-size: 0;
-    min-width: 36px;
-    min-height: 36px;
-    padding: 9px;
-    flex-shrink: 0;
     margin-top: 24px;
   }
   .people-grid {
@@ -4134,9 +4139,6 @@ body:has(dialog[open]) {
     max-width: 280px;
     line-height: 1.7;
   }
-  .modal-heading .icon-button {
-    margin: -6px -8px 0 0;
-  }
   input:not([type="checkbox"]),
   select,
   textarea {
@@ -4146,21 +4148,19 @@ body:has(dialog[open]) {
     font-size: 11px;
   }
   .form-row {
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   .form-row > label {
     min-width: 0;
-  }
-  .form-row input[type="date"] {
-    font-size: 12px;
-    padding: 11px 8px;
   }
   .optional {
     font-size: 8px;
     margin-left: 2px;
   }
   .category-picker {
-    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     margin-bottom: 23px;
   }
   .category-picker > button {
@@ -4172,6 +4172,10 @@ body:has(dialog[open]) {
   .category-picker > button > svg {
     width: 17px;
     height: 17px;
+  }
+  .form-section-heading {
+    flex-direction: column;
+    align-items: stretch;
   }
   .small-segment > button {
     font-size: 9px;
@@ -4192,6 +4196,10 @@ body:has(dialog[open]) {
     padding: 10px 11px;
     gap: 7px;
   }
+  .allocation-row:has(> .money-input) {
+    flex-direction: column;
+    align-items: stretch;
+  }
   .allocation-row .person-label {
     gap: 7px;
     font-size: 11px;
@@ -4210,10 +4218,11 @@ body:has(dialog[open]) {
     height: 15px;
   }
   .money-input.compact {
-    width: 88px;
-    height: 35px;
+    width: 100%;
+    height: 44px;
   }
   .money-input.compact > input:not([type="checkbox"]) {
+    height: 42px;
     font-size: 14px;
     padding-right: 6px;
   }

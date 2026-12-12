@@ -2,6 +2,8 @@
 
 Mobile-first shared trip expenses, with an original Paris-inspired interface, text-only Budgetly branding, headings without full stops, and no decorative bullet markers. React, TypeScript, Cloudflare Workers, D1 (SQLite), and a Redis REST cache. No external fonts, analytics, advertising, or payment processor.
 
+Mobile dialogs separate close controls from headings and supporting text. Date/note fields and per-person amount inputs stack on phones, category pickers use three columns, and payer/split toggles sit below their labels. Icon buttons have centered 44px touch targets; long text wraps without widening the page. Desktop forms retain paired fields.
+
 ## Run locally
 
 Use Node.js 24 or later and npm.

@@ -98,10 +98,7 @@ export function Modal({
       }}
     >
       <div className="modal-heading">
-        <div>
-          <h2 id={heading}>{title}</h2>
-          {subtitle && <p>{subtitle}</p>}
-        </div>
+        <h2 id={heading}>{title}</h2>
         <button
           className="icon-button"
           onClick={onClose}
@@ -109,6 +106,7 @@ export function Modal({
         >
           <X size={20} />
         </button>
+        {subtitle && <p>{subtitle}</p>}
       </div>
       {children}
     </dialog>
